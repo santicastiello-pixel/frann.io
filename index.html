@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Que tengas un gran día</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cielo-a:#2A2160;
+    --cielo-b:#FF8A5B;
+    --cielo-c:#FFC86B;
+    --tinta:#eb901a;
+    --tinta-suave:rgba(255,246,234,.62);
+    --astro:#FFE3A8;
+    --astro-y:62%;
+  }
+
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Fraunces",Georgia,serif;
+    color:var(--tinta);
+    background:var(--cielo-a);
+    overflow-x:hidden;
+    transition:color .9s ease;
+  }
+
+  /* Cielo */
+  .cielo{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(120% 80% at 50% var(--astro-y),
+        color-mix(in srgb, var(--astro) 55%, transparent) 0%,
+        transparent 46%),
+      linear-gradient(180deg, var(--cielo-a) 0%, var(--cielo-b) 62%, var(--cielo-c) 100%);
+    transition:background 1.2s ease;
+  }
+  .astro{
+    position:fixed; z-index:0;
+    left:50%; top:var(--astro-y);
+    width:min(46vmin,340px); aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    border-radius:50%;
+    background:var(--astro);
+    filter:blur(.5px);
+    box-shadow:0 0 90px 30px color-mix(in srgb, var(--astro) 45%, transparent);
+    animation:respirar 9s ease-in-out infinite;
+    transition:top 1.2s ease, background .9s ease;
+    display:grid;
+    place-items:center;
+  }
+
+  .astro::after{
+    content:":)";
+    display:block;
+    font-family:"DM Mono",ui-monospace,monospace;
+    font-size:clamp(15px,4vw,54px);
+    font-weight:400 ;
+    letter-spacing:.08em;
+    color:rgba(255, 227, 115, 0.8);
+    transform:translateY(2px);
+  }
+  @keyframes respirar{
+    0%,100%{transform:translate(-50%,-50%) scale(1)}
+    50%{transform:translate(-50%,-51%) scale(1.035)}
+  }
+
+  /* Contenido */
+  main{
+    position:relative; z-index:1;
+    min-height:100%;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(28px,6vw,80px);
+    gap:clamp(24px,4vh,44px);
+  }
+
+  .franja{
+    font-family:"DM Mono",ui-monospace,monospace;
+    font-size:clamp(11px,1.4vw,13px);
+    letter-spacing:.18em; text-transform:uppercase;
+    color:var(--tinta-suave);
+  }
+
+  .saludo{
+    margin:0;
+    font-weight:300;
+    font-size:clamp(38px,9.5vw,116px);
+    line-height:.98;
+    letter-spacing:-.025em;
+    font-variation-settings:"SOFT" 40,"WONK" 1;
+    max-width:16ch;
+    text-wrap:balance;
+  }
+  .saludo em{
+    font-style:italic;
+    font-weight:600;
+  }
+
+  .linea-nombre{display:block; margin-top:.18em}
+
+  #nombre{
+    display:inline-block;
+    min-width:3ch;
+    padding:0 .12em .06em;
+    font-style:italic;
+    font-weight:600;
+    outline:none;
+    cursor:default;
+    border-radius:6px;
+  }
+
+  .pie{
+    display:flex; flex-wrap:wrap; align-items:center;
+    gap:14px;
+    font-family:"DM Mono",ui-monospace,monospace;
+    font-size:13px;
+  }
+  .ayuda{color:var(--tinta-suave)}
+
+  .firma{
+    margin:0;
+    font-family:"DM Mono",ui-monospace,monospace;
+    font-size:clamp(10px,1.1vw,13px);
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+    opacity:.9;
+  }
+
+  .dia-mensaje{
+    margin:0;
+    font-family:"DM Mono",ui-monospace,monospace;
+    font-size:clamp(11px,1.2vw,14px);
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--tinta-suave);
+    opacity:.95;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important}
+  }
+</style>
+</head>
+<body>
+  <div class="cielo" aria-hidden="true"></div>
+  <div class="astro" aria-hidden="true"></div>
+
+  <main>
+    <p class="franja" id="franja">—</p>
+
+    <h1 class="saludo">
+      <span id="saludo-texto">Buenos días</span>,
+      <span class="linea-nombre"><span id="nombre" aria-label="Nombre de quien recibe el saludo">Francisca</span></span>
+    </h1>
+
+    <p class="dia-mensaje" id="dia-mensaje">Feliz día</p>
+    <p class="firma">Santiago te manda un abrazo</p>
+
+    <div class="pie">
+      <span class="ayuda" id="ayuda"></span>
+    </div>
+  </main>
+
+<script>
+(function(){
+  const nombre = document.getElementById('nombre');
+  const franja = document.getElementById('franja');
+  const ayuda  = document.getElementById('ayuda');
+  const saludoTexto = document.getElementById('saludo-texto');
+  const diaMensaje = document.getElementById('dia-mensaje');
+
+  const TEMAS = [
+    { max:5,  id:'madrugada', saludo:'Buenos días', a:'#080C22', b:'#1C1746', c:'#3A2C63', astro:'#D8E2FF', y:'74%', tinta:'#EDF1FF' },
+    { max:9,  id:'amanecer',  saludo:'Que tengas un gran día', a:'#2A2160', b:'#FF8A5B', c:'#FFC86B', astro:'#FFE3A8', y:'62%', tinta:'#FFF6EA' },
+    { max:17, id:'mediodía',  saludo:'Que tengas un gran día :)', a:'#1C5FA8', b:'#79BEE6', c:'#FFE9B8', astro:'#FFFDF2', y:'22%', tinta:'#0E2340' },
+    { max:20, id:'atardecer', saludo:'Buenas tardes', a:'#4A1F63', b:'#E0565C', c:'#FFB05C', astro:'#FFD08A', y:'70%', tinta:'#FFF1E6' },
+    { max:24, id:'noche',     saludo:'Que descanses', a:'#0B1030', b:'#1E1B47', c:'#332A5C', astro:'#CFD8FF', y:'34%', tinta:'#EDF1FF' }
+  ];
+
+  const MENSAJES_POR_DIA = {
+    1: 'Feliz lunes, hoy tenés baile',
+    2: 'Feliz martes',
+    3: 'Feliz miércoles, hoy tenés baile',
+    4: 'Feliz jueves',
+    5: 'Feliz viernes',
+    6: 'Feliz sábado',
+    0: 'Feliz domingo'
+  };
+
+  function pintarCielo(){
+    const ahora = new Date();
+    const h = ahora.getHours();
+    const dia = ahora.getDay();
+    const t = TEMAS.find(x => h < x.max) || TEMAS[TEMAS.length - 1];
+    const r = document.documentElement.style;
+    r.setProperty('--cielo-a', t.a);
+    r.setProperty('--cielo-b', t.b);
+    r.setProperty('--cielo-c', t.c);
+    r.setProperty('--astro', t.astro);
+    r.setProperty('--astro-y', t.y);
+    r.setProperty('--tinta', t.tinta);
+    r.setProperty('--tinta-suave', t.tinta + '9E');
+    const hora = String(h).padStart(2,'0') + ':' + String(ahora.getMinutes()).padStart(2,'0');
+    franja.textContent = hora + ' · ' + t.id;
+    saludoTexto.textContent = t.saludo;
+    diaMensaje.textContent = MENSAJES_POR_DIA[dia] || 'Feliz día';
+  }
+
+  pintarCielo();
+  setInterval(pintarCielo, 60000);
+})();
+</script>
+</body>
+</html>
